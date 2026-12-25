@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Shah Hussain | Personal Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1c48;--blue:#1b47a8;--gold:#c9a13b;--light:#f0d68a;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 16px/1.75 Montserrat,"Segoe UI",Arial,sans-serif;background:var(--white);color:var(--navy)}
+.wrap{width:min(1140px,90%);margin:auto}
+h1,h2,h3{line-height:1.2;font-weight:700}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800}
+h2::after{content:"";display:block;width:80px;height:4px;margin:16px 0 26px;background:linear-gradient(90deg,var(--gold),var(--light))}
+h3{font-size:1.08rem;margin-bottom:8px}
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px}
+.brand{font-weight:800;color:var(--navy);text-decoration:none}
+nav{display:flex;gap:18px}
+nav a{color:var(--navy);text-decoration:none;font-size:.8rem;font-weight:600}
+nav a:hover{color:var(--blue)}
+#menu{display:none;background:var(--navy);color:var(--light);border:0;padding:8px 14px;font:600 .85rem Montserrat,sans-serif}
+.hero{padding:80px 0;background:linear-gradient(115deg,#fff 62%,#eaf0fc 62%)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}
+h1{font-size:clamp(2.5rem,6.4vw,4.8rem);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.role{color:var(--blue);font-weight:600;margin:18px 0}
+.motto{border-left:5px solid var(--gold);padding-left:16px;font-weight:600;margin-bottom:28px}
+.btn{display:inline-block;padding:13px 24px;margin:0 10px 10px 0;border:2px solid var(--navy);background:var(--navy);color:#fff;font:700 .85rem Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+.btn+.btn{background:none;color:var(--navy);border-color:var(--gold)}
+.photo{aspect-ratio:4/5;width:100%;max-width:340px;margin:auto;background:linear-gradient(150deg,var(--blue),var(--navy));border:8px solid #fff;outline:3px solid var(--gold);box-shadow:20px 20px 0 var(--navy);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo b{font-size:5rem;color:var(--light)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section.s{padding:80px 0}
+.dark{background:var(--navy);color:#fff}
+.dark h2,.dark h3{color:var(--light)}
+.lead{max-width:760px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px}
+.grid>div{padding:26px;background:#fff;color:var(--navy);border:1px solid #dbe2f0;border-top:4px solid var(--gold);box-shadow:0 10px 28px #0b1c4812}
+.dark .grid>div{background:#14296180;color:#fff;border-color:#ffffff22;border-top-color:var(--gold)}
+.grid strong{display:block;color:var(--blue);font-size:.9rem}
+.dark .grid strong{color:var(--light)}
+ul{padding-left:20px}
+li::marker{color:var(--gold)}
+blockquote{margin-top:30px;padding:22px 26px;border-left:5px solid var(--gold);background:#c9a13b1c;font-weight:600}
+.tile{min-height:220px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.tile img{width:calc(100% + 52px);max-width:none;height:190px;object-fit:cover;margin:-26px -26px 18px}
+.end{text-align:center;padding:90px 0;background:#fff;border-top:6px solid var(--gold)}
+.end h2::after{margin-inline:auto}
+footer{background:var(--navy);color:var(--light);text-align:center;padding:24px;font-size:.8rem}
+.js .s .wrap{opacity:0;transform:translateY(18px);transition:.6s}
+.js .s .wrap.show{opacity:1;transform:none}
+@media(max-width:980px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:18px 6%;border-bottom:3px solid var(--gold)}
+ nav.open{display:flex}
+}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero{padding:50px 0 70px;background:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ header,.btn{display:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .js .s .wrap{opacity:1;transform:none}
+ section.s{padding:30px 0}.grid>div{break-inside:avoid}
+}
+
+/* cards, icons and motion */
+.grid{display:flex;flex-wrap:wrap;justify-content:center}
+.grid>div{flex:1 1 300px;max-width:100%;border-radius:14px;transition:transform .3s,box-shadow .3s}
+@media(min-width:1000px){.grid>div{max-width:calc(33.333% - 14px)}}
+.grid>div:hover{transform:translateY(-8px);box-shadow:0 18px 36px #0004,0 0 0 2px var(--gold)}
+.ico{display:grid;place-items:center;width:56px;height:56px;margin-bottom:14px;border-radius:50%;background:#c9a13b26;border:1px solid #c9a13b80;color:var(--gold);font-style:normal;font-size:1.7rem}
+.grid>div:hover .ico{animation:spin .7s}
+@keyframes spin{to{transform:rotateY(360deg)}}
+section.s,.hero{position:relative;overflow:hidden}
+section.s::before,section.s::after,.hero::before{content:attr(data-i);position:absolute;right:3%;top:30px;font-size:11rem;line-height:1;color:var(--gold);opacity:.11;pointer-events:none;animation:float 7s ease-in-out infinite}
+section.s::after{right:auto;left:2%;top:auto;bottom:20px;font-size:8rem;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(28px) rotate(10deg)}}
+h1{background:linear-gradient(90deg,var(--navy),var(--blue),var(--gold),var(--navy));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:300%}}
+#typed{border-right:3px solid var(--gold);padding-right:4px}
+.open{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:30px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.82rem;text-decoration:none}
+.side{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.side:not(:has(img)){display:block}
+.shots:not(:has(img)),.friends:not(:has(img)){display:none}
+.shots img{display:block;width:75%;border:7px solid #fff;border-radius:10px;box-shadow:0 14px 34px #0b1c4855;animation:sway 6s ease-in-out infinite;margin-bottom:-30px;position:relative;transition:scale .3s}
+.shots img:nth-child(even){margin-left:25%;animation-delay:-3s}
+.shots img:hover{scale:1.08;z-index:2}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-10px)}}
+.friends{max-width:620px;margin:50px auto 0;text-align:center}
+.friends img{width:100%;border:8px solid #fff;border-radius:16px;outline:3px solid var(--gold);animation:float2 6s ease-in-out infinite}
+@keyframes float2{50%{transform:translateY(-12px)}}
+@media(max-width:760px){.side{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+@media print{section.s::before,section.s::after,.hero::before{display:none}h1{color:var(--navy);background:none}.shots img{animation:none}}
+
+/* animated picture borders */
+:root{--ring:linear-gradient(90deg,#c9a13b,#fff3c4,#1b47a8,#c9a13b)}
+@keyframes ring{to{background-position:300% 0}}
+.photo{border:0;outline:0;border-radius:22px;background:var(--ring) 0 0/300% 100%;animation:ring 4s linear infinite;box-shadow:0 0 34px #c9a13b88,18px 18px 0 var(--navy)}
+.photo::before{content:"";position:absolute;inset:8px;border-radius:15px;background:linear-gradient(150deg,var(--blue),var(--navy))}
+.photo b{position:relative}
+.photo img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:15px}
+.awards{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:36px}
+.awards:not(:has(img)){display:none}
+.awards img,.friends img,.shots img,.tile img{border:0;outline:0;padding:6px;background:var(--ring) 0 0/300% 100%;animation:ring 4s linear infinite}
+.awards img{width:min(100%,480px);height:340px;object-fit:contain;border-radius:16px;box-shadow:0 0 30px #c9a13b66;transition:scale .3s}
+.awards img:hover{scale:1.05}
+.shots img{animation:ring 4s linear infinite,sway 6s ease-in-out infinite}
+.friends img{animation:ring 4s linear infinite,float2 6s ease-in-out infinite}
+/* highlights and progress bar */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:var(--navy);border-block:4px solid var(--gold);text-align:center;color:#fff;padding:22px}
+.stats b{display:block;font-size:2.2rem;font-weight:800;color:var(--light)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;z-index:20;background:var(--blue)}
+.btn{border-radius:30px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 22px #0b1c4840}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+@media print{#bar{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><div class="wrap">
+<a class="brand" href="#home">Shah Hussain</a>
+<button id="menu" aria-expanded="false">Menu</button>
+<nav>
+<a href="#about">About</a><a href="#journey">Journey</a><a href="#achievements">Achievements</a><a href="#skills">Skills</a><a href="#tech">Technology</a><a href="#speaking">Speaking</a><a href="#interests">Interests</a><a href="#growth">Growth</a><a href="#vision">Vision</a><a href="#gallery">Gallery</a>
+</nav>
+</div></header>
+
+<section class="hero" id="home" data-i="♞"><div class="wrap">
+<div>
+<h1>Muhammad<br>Shah Hussain</h1>
+<p class="role">Cadet and <span id="typed">Aspiring Orator</span></p>
+<p class="motto">Beyond Boundaries. A Mindset of Continuous Growth.<br>Curiosity, Discipline and Ambition.</p>
+<a class="btn" href="#about">Explore my journey</a><button class="btn" onclick="print()">Save as PDF</button>
+</div>
+<div class="photo"><b>SH</b><img src="photo.jpg" alt="Muhammad Shah Hussain" onerror="this.remove()"></div>
+</div></section>
+
+<div class="stats"><div><b>15+</b>Competition participations</div><div><b>1st</b>Urdu Book Review at MCJ</div><div><b>Silver</b>American Mathematics Olympiad</div></div>
+
+<section class="s dark" id="about" data-i="♞"><div class="wrap">
+<h2>About Me</h2>
+<p class="lead">I am Muhammad Shah Hussain, a cadet at Military College Jhelum, currently studying in Class VIII (Pre-9). Originally from Khaplu, Ghanche, Gilgit-Baltistan, and born and brought up in Skardu, my background has played an important role in shaping my perspective and aspirations.</p>
+<p class="lead">I consider myself a multidimensional learner with interests extending across academics, technology, artificial intelligence, strategic thinking, communication and creative exploration.</p>
+<p class="lead">Throughout my educational journey, I have actively pursued opportunities to learn, compete and develop my abilities. From mathematics competitions and chess to Microsoft Office automation and public speaking, I enjoy transforming knowledge into practical capabilities.</p>
+<p class="lead">I believe that achievements are milestones rather than destinations. My focus is on continuous improvement, intellectual curiosity, discipline and a well-rounded personality.</p>
+<blockquote>Never stop learning, never become complacent, and never allow your current abilities to define your future potential.</blockquote>
+</div></section>
+
+<section class="s" id="journey" data-i="✎"><div class="wrap">
+<h2>My Academic Journey</h2>
+<div class="grid">
+<div><strong>Current: Class VIII (Pre-9)</strong><h3>Military College Jhelum</h3><p>My present journey provides an environment for developing academic competence, discipline, responsibility and personal growth. I aim to strengthen my knowledge, develop leadership qualities and improve across academic and extracurricular domains.</p></div>
+<div><strong>Previous: Playgroup to Class VII</strong><h3>Pepperdine School for Advanced Studies, Skardu</h3><p>My educational foundation was established here. These formative years provided opportunities to develop my academic abilities, participate in competitions and explore different interests.</p></div>
+</div>
+<div class="grid">
+<div><h3>English</h3><p>Communication, vocabulary, literature and effective expression.</p></div>
+<div><h3>Mathematics</h3><p>Logical reasoning, conceptual understanding and analytical problem-solving.</p></div>
+<div><h3>Urdu</h3><p>Language proficiency, literature, comprehension and written expression.</p></div>
+</div>
+<blockquote>I value conceptual learning and prefer understanding the reasoning behind a subject rather than relying solely on memorisation.</blockquote>
+</div></section>
+
+<section class="s dark" id="achievements" data-i="★"><div class="wrap">
+<h2>Achievements &amp; Distinctions</h2>
+<p class="lead">I value achievements for the experience, preparation and commitment behind them.</p>
+<div class="grid">
+<div><i class="ico">∑</i><strong>Silver Award</strong><h3>American Mathematics Olympiad</h3><p>Received a Silver Award in the competition.</p></div>
+<div><i class="ico">▲</i><strong>1st Position</strong><h3>Gilgit-Baltistan</h3><p>Secured first position in Gilgit-Baltistan in connection with my mathematics competition participation.</p></div>
+<div><i class="ico">✎</i><strong>1st Position</strong><h3>Urdu Book Review</h3><p>Secured first position in the competition at Military College Jhelum.</p><a class="open" href="https://drive.google.com/file/d/1IlTpDaD5CMFI4Nu3jPG_cJwflxAu4zZS/view?usp=drive_link" target="_blank" rel="noopener">▶ Open my book review</a></div>
+<div><i class="ico">❝</i><strong>Participant</strong><h3>Inter-House Declamation</h3><p>Gained experience in formal public speaking and competitive expression at MCJ.</p></div>
+<div><i class="ico">★</i><strong>15+ Participations</strong><h3>Academic &amp; Creative Competitions</h3><p>Grammar quizzes, spelling bees, art competitions and academic and intellectual contests.</p></div>
+</div>
+<div class="awards"><img src="award1.jpg" alt="My achievement" onerror="this.remove()"><img src="award2.jpg" alt="My achievement" onerror="this.remove()"></div>
+</div></section>
+
+<section class="s" id="skills" data-i="✦"><div class="wrap">
+<h2>Skills &amp; Capabilities</h2>
+<div class="grid">
+<div><h3>Academic &amp; Analytical</h3><ul><li>Conceptual understanding</li><li>Mathematical reasoning</li><li>Academic learning and problem-solving</li><li>Intellectual curiosity</li></ul></div>
+<div><h3>Technology &amp; Digital</h3><ul><li>Microsoft Excel, PowerPoint and Word</li><li>Artificial intelligence and prompt engineering</li><li>Website development and coding</li><li>Video editing and graphic design</li></ul></div>
+<div><h3>Communication &amp; Expression</h3><ul><li>English speaking</li><li>Urdu communication</li><li>English and Urdu handwriting</li><li>Book reviews and written expression</li><li>Public speaking development</li></ul></div>
+<div><h3>Strategic &amp; Creative Thinking</h3><ul><li>Chess</li><li>Logical reasoning</li><li>Creative problem-solving</li><li>Exploring new ideas and technologies</li></ul></div>
+<div><h3>Personal Presentation</h3><ul><li>Professional presentation</li><li>Dressing and personal grooming</li><li>Curricular and co-curricular participation</li></ul></div>
+</div>
+</div></section>
+
+<section class="s dark" id="tech" data-i="⌘"><div class="wrap">
+<h2>Technology &amp; Projects</h2>
+<p class="lead">Technology is one of my major areas of interest. I enjoy exploring digital tools and discovering how innovative ideas can become practical solutions.</p>
+<div class="grid">
+<div><i class="ico">▦</i><h3>Excel Automation</h3><p>Automated spreadsheets, formulas and organised data management.</p></div>
+<div><i class="ico">▣</i><h3>PowerPoint Presentations</h3><p>Structured and visually appealing presentations.</p></div>
+<div><i class="ico">≡</i><h3>Word Documents</h3><p>Document creation, formatting and professional layouts.</p></div>
+<div><i class="ico">⌘</i><h3>Website Development</h3><p>Exploring HTML, CSS, JavaScript, coding and website-building platforms.</p></div>
+<div><i class="ico">✦</i><h3>AI &amp; Prompt Engineering</h3><p>Structured prompts, AI-assisted creativity and improved productivity.</p></div>
+<div><i class="ico">▶</i><h3>Video &amp; Graphic Design</h3><p>Creating digital videos, visual concepts and designs.</p></div>
+</div>
+<blockquote>Technology is not just something to use; it is something to understand, explore and apply. I intend to keep developing in automation, web technologies, AI and software development.</blockquote>
+</div></section>
+
+<section class="s" id="speaking" data-i="❝"><div class="wrap"><div class="side"><div>
+<h2>Public Speaking &amp; Expression</h2>
+<p class="lead">Effective communication is an essential ability that I continuously strive to develop. I have a particular interest in English speaking, declamation, pronunciation, vocabulary and persuasive expression. My Inter-House Declamation experience and first position in the Urdu Book Review are significant milestones.</p>
+<h3>My speaking development goals</h3>
+<ul>
+<li>Develop fluent and articulate English communication.</li>
+<li>Improve pronunciation and natural speech rhythm.</li>
+<li>Strengthen vocabulary and sentence construction.</li>
+<li>Develop persuasive speaking techniques.</li>
+<li>Improve voice modulation, confidence and stage presence.</li>
+<li>Become an accomplished English declamator.</li>
+</ul>
+<blockquote>Communication is the ability to organise thoughts, express ideas clearly and influence others through meaningful words.</blockquote>
+</div><div class="shots"><img src="declaim1.jpg" alt="Declamation" onerror="this.remove()"><img src="declaim2.jpg" alt="Declamation" onerror="this.remove()"><img src="declaim3.jpg" alt="Declamation" onerror="this.remove()"></div></div></div></section>
+
+<section class="s dark" id="interests" data-i="♛"><div class="wrap">
+<h2>Interests &amp; Activities</h2>
+<div class="grid">
+<div><i class="ico">♞</i><h3>Chess &amp; Strategy</h3><p>Chess encourages me to think ahead, evaluate possibilities, understand consequences and make calculated decisions.</p></div>
+<div><h3>AI &amp; Technology</h3><p>Exploring AI platforms, digital innovation, prompt engineering and emerging technologies.</p></div>
+<div><h3>Public Speaking</h3><p>Developing communication skills, competing and expressing ideas effectively.</p></div>
+<div><i class="ico">●</i><h3>Basketball &amp; Sports</h3><p>I am working towards becoming a more capable basketball player.</p></div>
+<div><h3>Intellectual Exploration</h3><p>Discovering new subjects and expanding my knowledge beyond the classroom.</p></div>
+</div>
+<div class="friends"><img src="friends.jpg" alt="With my best friends" onerror="this.remove()"><h3 style="margin-top:18px">My Best Friends</h3><p>With Siraj Ahmed and M. Rayan Raza.</p></div></div></section>
+
+<section class="s" id="growth" data-i="▲"><div class="wrap">
+<h2>Personal Development</h2>
+<div class="grid">
+<div><h3>Qualities I value</h3><ul><li><b>Curiosity:</b> exploring ideas beyond conventional boundaries</li><li><b>Conceptual thinking:</b> understanding principles</li><li><b>Adaptability:</b> exploring disciplines and opportunities</li><li><b>Determination:</b> consistent effort and commitment</li><li><b>Strategic thinking:</b> thoughtful decisions</li><li><b>Continuous learning:</b> an ongoing responsibility</li></ul></div>
+<div><h3>Areas I am improving</h3><ul><li><b>Sports:</b> gaining experience and better skills</li><li><b>Fitness:</b> conditioning, endurance and athletic ability</li><li><b>Public speaking:</b> fluency and confidence</li><li><b>Academics:</b> deeper understanding and higher standards</li></ul></div>
+</div>
+<blockquote>I do not consider weaknesses permanent limitations. I view them as areas requiring attention, practice and consistent improvement.</blockquote>
+<h2 style="margin-top:60px">Lessons I Carry Forward</h2>
+<div class="grid">
+<div><h3>1. Dreams require discipline</h3><p>Only consistent work turns ambition into reality.</p></div>
+<div><h3>2. Potential is not achievement</h3><p>Accomplishment comes through effort, preparation and execution.</p></div>
+<div><h3>3. Growth begins beyond comfort</h3><p>Have the courage to face unfamiliar challenges.</p></div>
+<div><h3>4. Knowledge creates possibilities</h3><p>The more I learn, the more I realise remains to be understood.</p></div>
+<div><h3>5. Character outlasts recognition</h3><p>Integrity, humility and responsibility define an individual.</p></div>
+<div><h3>6. A weakness recognised is an opportunity</h3><p>Identifying it is the first step to developing it.</p></div>
+<div><h3>7. Consistency builds excellence</h3><p>Small efforts repeated over time create lasting progress.</p></div>
+<div><h3>8. Every decision has consequences</h3><p>Thoughtful decisions require patience and responsibility.</p></div>
+<div><h3>9. Success is a continuous journey</h3><p>Each achievement is a foundation, never a reason for complacency.</p></div>
+<div><h3>10. Never stop becoming better</h3><p>Excellence is a continuous commitment to learning and evolving.</p></div>
+</div>
+</div></section>
+
+<section class="s dark" id="vision" data-i="◎"><div class="wrap">
+<h2>My Vision</h2>
+<p class="lead">I aspire to become an educated, disciplined, capable and well-rounded individual whose abilities extend beyond a single field.</p>
+<div class="grid">
+<div><h3>Academic Excellence</h3><p>Stronger concepts, better examination performance and deeper command of my subjects.</p></div>
+<div><h3>English Mastery</h3><p>Excellent fluency, pronunciation, vocabulary and persuasion.</p></div>
+<div><h3>Accomplished Oratory</h3><p>Better declamation, stage presence and speech delivery.</p></div>
+<div><h3>Physical Development</h3><p>Improved fitness and sporting performance, particularly in basketball.</p></div>
+<div><h3>Technological Advancement</h3><p>Wider knowledge of AI, automation, programming and innovation.</p></div>
+<div><h3>Personal Excellence</h3><p>Discipline, leadership, confidence, responsibility and a broader view of the world.</p></div>
+</div>
+<blockquote>I want to build a future in which knowledge, character, competence and ambition work together, through patience, consistent effort and lifelong learning.</blockquote>
+</div></section>
+
+<section class="s" id="gallery" data-i="❖"><div class="wrap">
+<h2>Gallery &amp; Connections</h2>
+<p class="lead">Explore, learn and connect through selected moments from my academic and personal journey.</p>
+<div class="grid">
+<div class="tile"><img src="speaking.jpg" alt="Speaking" onerror="this.remove()"><h3>Speaking &amp; Public Appearances</h3><p>Declamation, speaking events and competitions.</p></div>
+<div class="tile"><img src="awards.jpg" alt="Certificates" onerror="this.remove()"><h3>Academic Achievements</h3><p>Awards and recognitions for my accomplishments.</p></div>
+<div class="tile"><img src="urdu.jpg" alt="Urdu Book Review" onerror="this.remove()"><h3>Urdu Book Review</h3><p>First position at Military College Jhelum.</p><a class="open" href="https://drive.google.com/file/d/1IlTpDaD5CMFI4Nu3jPG_cJwflxAu4zZS/view?usp=drive_link" target="_blank" rel="noopener">▶ Open my book review</a></div>
+<div class="tile"><img src="projects.jpg" alt="Creative work" onerror="this.remove()"><h3>Technology &amp; Creative Work</h3><p>Excel, presentations, websites, design and AI-assisted work.</p></div>
+</div>
+<p id="links" style="margin-top:28px"></p>
+</div></section>
+
+<div class="end"><div class="wrap">
+<h2>I Am Still Becoming.</h2>
+<p>My journey is defined not only by what I have achieved, but by what I continue to learn and become.</p>
+<h3 style="margin-top:24px;color:var(--blue)">Muhammad Shah Hussain</h3>
+<p>A commitment to knowledge, character and continuous growth.</p>
+</div></div>
+<footer>© 2026 Muhammad Shah Hussain</footer>
+
+<script>
+// Add your real links here, for example: ["Watch my Urdu book review","https://..."]
+const words=["Aspiring Orator","Technology Enthusiast"];
+let w=0,n=0,d=1;
+(function type(){
+  const t=words[w];n+=d;
+  document.getElementById("typed").textContent=t.slice(0,n);
+  let wait=d>0?90:45;
+  if(n===t.length){d=-1;wait=1600}
+  else if(n===0){d=1;w=(w+1)%words.length}
+  setTimeout(type,wait);
+})();
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById("bar").style.width=(scrollY/max*100)+"%";
+});
+const LINKS = [];
+LINKS.forEach(([text,url])=>{
+  const a=document.createElement("a");
+  a.className="btn";a.textContent=text;a.href=url;a.target="_blank";
+  document.getElementById("links").append(a);
+});
+const menu=document.getElementById("menu"),nav=document.querySelector("nav");
+menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"));
+nav.onclick=()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded",false)};
+if("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:0});
+  document.querySelectorAll(".s .wrap").forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
